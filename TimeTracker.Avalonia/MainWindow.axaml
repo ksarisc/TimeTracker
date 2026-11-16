@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TaskTimer.MainWindow"
+        Title="Task Timer"
+        Width="640" Height="480"
+        MinWidth="480" MinHeight="320"
+        WindowStartupLocation="CenterScreen"
+		x:CompileBindings="False">
+
+  <Grid RowDefinitions="Auto,Auto,*" Margin="12">
+
+    <DockPanel Grid.Row="0" LastChildFill="True">
+      <Button DockPanel.Dock="Right" x:Name="StopButton" Content="Stop"
+              Width="90" Margin="8,0,0,0"
+              HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+              BorderBrush="Gray" BorderThickness="1" />
+      <TextBlock DockPanel.Dock="Left" Text="Task:"
+                 VerticalAlignment="Center" Margin="0,0,8,0" />
+      <TextBox x:Name="TaskBox" Watermark="What are you working on? Press Enter to start" />
+    </DockPanel>
+
+    <TextBlock Grid.Row="1" x:Name="CurrentText"
+               Margin="0,16" FontSize="20" FontWeight="Bold"
+               TextAlignment="Center" HorizontalAlignment="Stretch" />
+
+    <DataGrid Grid.Row="2" x:Name="HistoryGrid"
+              IsReadOnly="True"
+              AutoGenerateColumns="False"
+              CanUserSortColumns="False"
+              GridLinesVisibility="Horizontal">
+      <DataGrid.Columns><!--Task-->
+        <DataGridTextColumn Header="Name"    Binding="{Binding Name}"    Width="2*" />
+        <DataGridTextColumn Header="Started" Binding="{Binding Started}" Width="*" />
+        <DataGridTextColumn Header="Ended"   Binding="{Binding Ended}"   Width="*" />
+        <DataGridTextColumn Header="Minutes" Binding="{Binding Minutes}" Width="Auto" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+  </Grid>
+</Window>

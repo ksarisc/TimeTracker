@@ -31,7 +31,8 @@ public class MainForm : Form
         _btnStop.Text = "Stop";
         _btnStop.SetBounds(505, 10, 110, 26);
         _btnStop.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        _btnStop.Click += (_, _) => { _db.StopActive(); Reload(); };
+        _btnStop.Click += BtnStop_Click;
+        _btnStop.Visible = true;
 
         pnlInput.Controls.AddRange([prompt, _txtTask, _btnStop]);
 
@@ -68,17 +69,25 @@ public class MainForm : Form
             if (++_tick % 10 == 0) RefreshGrid(); // keep the running row's minutes fresh
         };
 
-        Load += (_, _) =>
-        {
-            Reload();   // resumes an entry left open (e.g. after a crash)
-            _tmr.Start();
-            _txtTask.Focus();
-        };
-
-        _txtTask.Focus();
+        Load += MainForm_Load;
 
         // Don't let a closed app keep counting time
         FormClosing += (_, _) => _db.StopActive();
+    }
+
+    private void BtnStop_Click(object? sender, EventArgs e)
+    {
+        _db.StopActive();
+        Reload();
+    }
+
+    private void MainForm_Load(object? sender, EventArgs e)
+    {
+        Reload();   // resumes an entry left open (e.g. after a crash)
+        _tmr.Start();
+
+        _btnStop.BringToFront();
+        _txtTask.Focus();
     }
 
     private void TaskBox_KeyDown(object? sender, KeyEventArgs e)
