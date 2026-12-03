@@ -1,7 +1,7 @@
 using System.Globalization;
 using Microsoft.Data.Sqlite;
 
-namespace TaskTimer;
+namespace TimeTracker;
 
 /// <summary>One timed section of a task. EndedUtc is null while it is running.</summary>
 public record TaskEntry(long Id, string Name, DateTime StartedUtc, DateTime? EndedUtc)
@@ -17,8 +17,8 @@ public class Database
     public Database()
     {
         var folder = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TaskTimer");
-        Directory.CreateDirectory(folder);
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TimeTracker");
+        _ = Directory.CreateDirectory(folder);
         _connectionString = $"Data Source={Path.Combine(folder, "tasks.db")}";
 
         using var conn = Open();

@@ -4,7 +4,7 @@ using Avalonia.Input;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 
-namespace TaskTimer;
+namespace TimeTracker;
 
 public record HistoryRow(string Name, string Started, string Ended, string Minutes);
 

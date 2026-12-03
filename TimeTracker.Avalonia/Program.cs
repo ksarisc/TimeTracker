@@ -1,6 +1,6 @@
 using Avalonia;
 
-namespace TaskTimer;
+namespace TimeTracker;
 
 internal static class Program
 {

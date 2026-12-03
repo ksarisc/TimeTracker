@@ -1,6 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="TaskTimer.MainWindow"
+        x:Class="TimeTracker.MainWindow"
         Title="Task Timer"
         Width="640" Height="480"
         MinWidth="480" MinHeight="320"
